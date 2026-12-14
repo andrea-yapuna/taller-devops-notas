@@ -57,4 +57,15 @@ public class CalculadoraNotasTest {
         assertThrows("Una nota negativa debe rechazarse", IllegalArgumentException.class,
                 () -> calculadora.calcularPromedio(e));
     }
+      @Test
+    public void conPromedioNueveEsExcelente() {
+        Estudiante e = new Estudiante("Prueba", 9.0, 9.0);
+        assertEquals("Con promedio 9.0 el estudiante debe ser EXCELENTE", "EXCELENTE", calculadora.determinarEstado(e));
+    }
+
+    @Test
+    public void conPromedioNuevePuntoCincoEsExcelente() {
+        Estudiante e = new Estudiante("Prueba", 9.5, 9.5);
+        assertEquals("Con promedio 9.5 el estudiante debe ser EXCELENTE", "EXCELENTE", calculadora.determinarEstado(e));
+    }
 }
