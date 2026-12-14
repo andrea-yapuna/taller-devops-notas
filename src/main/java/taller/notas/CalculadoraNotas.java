@@ -24,14 +24,12 @@ public class CalculadoraNotas {
 
     /** Devuelve APROBADO, SUPLETORIO o REPROBADO según el promedio. */
     public String determinarEstado(Estudiante e) {
-        double promedio = calcularPromedio(e);
-        if (promedio >= NOTA_APROBACION) {
-            return "APROBADO";
-        } else if (promedio >= NOTA_SUPLETORIO) {
-            return "SUPLETORIO";
-        } else {
-            return "REPROBADO";
-        }
+    double promedio = calcularPromedio(e);
+    if (promedio >= 9.0) return "EXCELENTE";
+    else if (promedio >= 7.0) return "APROBADO";
+    else if (promedio >= 5.0) return "SUPLETORIO";
+    else return "REPROBADO";
+}
     }
 
     private void validarNota(double nota) {
